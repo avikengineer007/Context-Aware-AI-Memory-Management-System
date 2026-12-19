@@ -1,0 +1,65 @@
+[
+  {
+    "variant_id": "compact-fp32",
+    "model_id": "compact-mlp",
+    "task": "classification",
+    "precision": "fp32",
+    "pruned": false,
+    "total_weight_bytes": 1851517,
+    "layer_sizes_bytes": [
+      462879,
+      462879,
+      462879,
+      462880
+    ],
+    "peak_activation_bytes": 32768,
+    "avg_latency_ms": 0.058,
+    "accuracy_proxy": 1.0,
+    "onnx_path": "artifacts\\modelzoo\\compact_fp32.onnx",
+    "weights_path": null,
+    "is_llm": false,
+    "kv_bytes_per_token": 0
+  },
+  {
+    "variant_id": "compact-int8",
+    "model_id": "compact-mlp",
+    "task": "classification",
+    "precision": "int8",
+    "pruned": false,
+    "total_weight_bytes": 471982,
+    "layer_sizes_bytes": [
+      117995,
+      117995,
+      117995,
+      117997
+    ],
+    "peak_activation_bytes": 32768,
+    "avg_latency_ms": 0.03,
+    "accuracy_proxy": 1.0,
+    "onnx_path": "artifacts\\modelzoo\\compact_int8.onnx",
+    "weights_path": null,
+    "is_llm": false,
+    "kv_bytes_per_token": 0
+  },
+  {
+    "variant_id": "compact-pruned-int8",
+    "model_id": "compact-mlp",
+    "task": "classification",
+    "precision": "int8",
+    "pruned": true,
+    "total_weight_bytes": 471982,
+    "layer_sizes_bytes": [
+      117995,
+      117995,
+      117995,
+      117997
+    ],
+    "peak_activation_bytes": 32768,
+    "avg_latency_ms": 0.029,
+    "accuracy_proxy": 0.9044,
+    "onnx_path": "artifacts\\modelzoo\\compact_pruned_int8.onnx",
+    "weights_path": null,
+    "is_llm": false,
+    "kv_bytes_per_token": 0
+  }
+]

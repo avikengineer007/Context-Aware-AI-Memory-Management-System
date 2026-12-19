@@ -1,0 +1,44 @@
+# Default EdgeMem configuration
+telemetry:
+  interval_s: 0.5
+  fallback_ram_total_bytes: 2147483648  # 2 GiB
+  fallback_ram_available_bytes: 1073741824  # 1 GiB
+
+context:
+  prediction_horizon_s: 5.0
+  ewma_alpha: 0.35
+  slope_window_samples: 6
+  trend_deadband_bytes_per_sec: 1048576.0  # 1 MiB/s
+  # Memory pressure thresholds as fraction of available/total RAM used
+  # Hysteresis: enter threshold > exit threshold to prevent flapping
+  pressure_enter_medium: 0.60
+  pressure_exit_medium: 0.52
+  pressure_enter_high: 0.78
+  pressure_exit_high: 0.70
+  pressure_enter_critical: 0.90
+  pressure_exit_critical: 0.83
+  thermal_warm_c: 70.0
+  thermal_throttling_c: 82.0
+  battery_low_percent: 20.0
+
+allocator:
+  global_budget_bytes: 1073741824  # 1 GiB default
+  os_headroom_fraction: 0.15
+  arena_fraction: 0.25
+  kv_cache_fraction: 0.15
+  prefetch_layers: 2
+  page_size_bytes: 4096
+
+policy:
+  kind: "rule_based"  # static | rule_based | learned
+  switch_cooldown_s: 4.0
+  min_confidence_for_learned: 0.55
+
+guard:
+  hard_ceiling_fraction: 0.95
+  emergency_target_free_fraction: 0.20
+  recovery_cooldown_s: 5.0
+
+logging:
+  level: "INFO"
+  json_lines: true
